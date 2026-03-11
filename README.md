@@ -2,7 +2,7 @@
 
 초등학생 및 중학생 교육용으로 제작된 **지도 투영법 비교 시각화 웹 애플리케이션**입니다. 3D 지구본과 다양한 2D 평면 도법을 실시간으로 비교하며 지도 투영에 따른 면적과 형태의 왜곡 원리를 직관적으로 학습할 수 있습니다.
 
-![Preview](https://raw.githubusercontent.com/username/map-projection/main/preview.png) *(실제 스크린샷 이미지 경로로 교체 필요)*
+![Preview](https://github.com/thlee33/map_projection/blob/main/bonne.png) 
 
 ## ✨ 주요 기능
 
@@ -20,26 +20,6 @@
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Deployment**: GitHub Pages, Nginx 등 정적 호스팅 최적화 (`base: './'`)
 
-## 🚀 시작하기
-
-### 로컬 개발 환경
-```bash
-# 의존성 설치
-npm install
-
-# 개발 서버 실행 (localhost:5173)
-npm run dev
-```
-
-### 배포용 빌드
-```bash
-# 빌드 수행
-npm run build
-
-# 결과물 확인
-# dist/ 폴더의 파일들을 웹 서버에 업로드하세요.
-```
-
 ## 📂 프로젝트 구조
 - `index.html`: 메인 레이아웃 및 UI 구조
 - `src/main.js`: 앱 진입점 및 상태 관리/이벤트 바인딩
@@ -50,3 +30,4 @@ npm run build
 
 ---
 Designed & Developed for educational purposes. 🌍🗺️
+
