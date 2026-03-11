@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지도 투영법 탐험기 (Map Projection Explorer)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-Bom1_SqA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D72DFU9X.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- 헤더 영역 -->
+    <header class="glass-panel main-header">
+      <h1>🌍 지도 투영법 탐험기</h1>
+      <p>왼쪽의 실제 3D 지구와 오른쪽의 2D 평면 지도를 비교해보세요.</p>
+    </header>
+
+    <!-- 메인 뷰어 분할 영역 -->
+    <main class="split-view">
+      <!-- 왼쪽: 3D 지구본 -->
+      <section class="viewer-section" id="left-panel">
+        <div class="viewer-header glass-panel">
+          <h2>3D 지구 (실제 왜곡 없음)</h2>
+        </div>
+        <div id="globe-container" class="map-container"></div>
+      </section>
+
+      <!-- 오른쪽: 2D 투영 지도 -->
+      <section class="viewer-section" id="right-panel">
+        <div class="viewer-header glass-panel controls-group">
+          <h2>2D 지도 (투영법 적용)</h2>
+          <div class="projection-selector">
+            <label for="projection-select">도법 선택:</label>
+            <select id="projection-select">
+              <option value="Mercator" selected>메르카토르 (Mercator)</option>
+              <option value="Mollweide">몰바이데 (Mollweide)</option>
+              <option value="Bonne">본 (Bonne)</option>
+              <option value="Equirectangular">정거 원통 (Equirectangular)</option>
+              <option value="Orthographic">직교 투영 (Orthographic)</option>
+            </select>
+          </div>
+        </div>
+        <!-- 투영법 정보 다이얼로그 -->
+        <div id="projection-info" class="glass-panel projection-info-panel">
+          <h3 id="proj-title">메르카토르 도법</h3>
+          <p id="proj-desc">설명</p>
+          <div class="proj-badges">
+            <span class="badge pro">장점</span> <span id="proj-pro">장점내용</span>
+          </div>
+          <div class="proj-badges">
+            <span class="badge con">단점</span> <span id="proj-con">단점내용</span>
+          </div>
+        </div>
+        <div id="map-container" class="map-container"></div>
+      </section>
+    </main>
+
+    <!-- 하단 정보 패널 (국가 클릭 시 표시) -->
+    <footer id="info-panel" class="hidden">
+      <button id="close-info" class="close-btn">×</button>
+      <!-- 좌측: 지구본 면적/거리 정보 -->
+      <div id="globe-info-panel" class="glass-panel side-info">
+        <h3 class="panel-header"><span class="country-name-display">-</span> <span class="subtitle">(지구본 - 실제 구면)</span>
+        </h3>
+        <div class="metrics-grid">
+          <div class="metric-row">
+            <span class="label">면적:</span>
+            <span><strong id="true-area">-</strong></span>
+          </div>
+          <div class="metric-row">
+            <span class="label">동서 (E-W):</span>
+            <span><strong id="ew-true">-</strong></span>
+          </div>
+          <div class="metric-row">
+            <span class="label">남북 (N-S):</span>
+            <span><strong id="ns-true">-</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측: 2D 투영 지도 면적/거리 정보 -->
+      <div id="map-info-panel" class="glass-panel side-info">
+        <h3 class="panel-header"><span class="country-name-display">-</span> <span class="subtitle">(2D 지도 - 투영
+            결과)</span></h3>
+        <div class="metrics-grid">
+          <div class="metric-row">
+            <span class="label">면적:</span>
+            <span><strong id="projected-area">-</strong></span>
+          </div>
+          <div class="metric-row distortion-row">
+            <span class="label">왜곡률(오차):</span>
+            <span><strong id="area-distortion" class="distortion-rate">-</strong></span>
+          </div>
+          <div class="metric-row">
+            <span class="label">동서 (E-W):</span>
+            <span><strong id="ew-dist">-</strong></span>
+          </div>
+          <div class="metric-row">
+            <span class="label">남북 (N-S):</span>
+            <span><strong id="ns-dist">-</strong></span>
+          </div>
+        </div>
+        <p class="disclaimer">※ 2D 평면 투영에 따른 근사치 및 오차 발생</p>
+      </div>
+    </footer>
+  </div>
+  <p class="disclaimer-global">※ 본 면적과 거리는 D3 투영법 계산에 따른 근사치이므로 실제와 일부 오차가 있을 수 있습니다.</p>
+</body>
+
+</html>
